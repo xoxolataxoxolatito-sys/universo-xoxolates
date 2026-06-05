@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Universo 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <div class="overlay-text">Desliza para explorar nuestro universo &lt;3</div>
+
+    <audio id="musica-universo" loop autoplay>
+        <source src="cancion.mp3" type="audio/mpeg">
+        Tu navegador no soporta este audio.
+    </audio>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('musica-universo');
+            audio.volume = 0.6; // Ajusta el volumen aquí (de 0.0 a 1.0)
+
+            // Revisa si viene el tiempo guardado de la página de inicio para continuarla
+            if (localStorage.getItem('musicCurrentTime')) {
+                audio.currentTime = parseFloat(localStorage.getItem('musicCurrentTime'));
+            }
+
+            // Forzar reproducción inmediata
+            audio.play().catch(error => {
+                console.log("El navegador exige un toque, pero como viene de inicio suele reproducir directo.");
+                // Por si acaso el internet va lento, si él toca la pantalla para mover el universo, suena sí o sí
+                window.addEventListener('click', () => { audio.play(); }, { once: true });
+                window.addEventListener('touchstart', () => { audio.play(); }, { once: true });
+            });
+        });
+
+        // Guardar el tiempo por si recarga la página
+        setInterval(() => {
+            const audio = document.getElementById('musica-universo');
+            if (audio && !audio.paused) {
+                localStorage.setItem('musicCurrentTime', audio.currentTime);
+            }
+        }, 50);
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
